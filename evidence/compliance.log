@@ -1,7 +1,20 @@
 {
   "check": "compliance_scan",
   "status": "PASS",
+  "total_repo_files": 51,
   "scanned_files": 45,
+  "binary_files_skipped": [
+    "evidence/screenshots/V01.png",
+    "evidence/screenshots/V02.png",
+    "evidence/screenshots/V03.png",
+    "evidence/screenshots/V04.png",
+    "evidence/screenshots/V05.png"
+  ],
+  "self_scanner_skipped": [
+    "audit/check_compliance.py"
+  ],
+  "self_scanner_skip_reason": "audit/check_compliance.py embeds detection regex literals (/Users/, /home/, ghp_, etc.) and is excluded from self-matching to avoid false positives",
+  "accounting_ok": true,
   "counts": {
     "pii": 0,
     "secret": 0,

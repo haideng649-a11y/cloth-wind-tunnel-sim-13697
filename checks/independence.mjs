@@ -17,12 +17,24 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const SIBLING_B1_TOPICS = [
-  { order_id: 12292, topic: 'Modular Magnetic Desk Lamp 45s Procedural Video' },
-  { order_id: 11839, topic: 'Four Seasons Messenger Hand-Drawn SVG Animation' },
-  { order_id: 9941, topic: 'Gear Workshop Expert Platformer Game' }
+  {
+    order_id: 12292,
+    topic: 'Modular Magnetic Desk Lamp 45s Procedural Video',
+    forbidden_pattern: /magnetic\s+desk\s+lamp|modular\s+lamp|desk\s+lamp\s+45s/i
+  },
+  {
+    order_id: 11839,
+    topic: 'Four Seasons Messenger Hand-Drawn SVG Animation',
+    forbidden_pattern: /four\s+seasons\s+messenger|hand-drawn\s+svg\s+animation/i
+  },
+  {
+    order_id: 9941,
+    topic: 'Gear Workshop Expert Platformer Game',
+    forbidden_pattern: /gear\s+workshop|platformer\s+game/i
+  }
 ];
 
-// Full 40-artifact SHA256 inventory extracted from prior delivered orders (#16833/#16793/#20212/#8244)
+// Full 40-artifact unique SHA256 inventory extracted from prior submitted ClawHunt orders (#16833/#16793/#20212/#8244)
 const PRIOR_DELIVERED_INVENTORY = [
   {
     "order_id": 16833,
@@ -165,8 +177,8 @@ const PRIOR_DELIVERED_INVENTORY = [
   {
     "order_id": 20212,
     "domain": "B5 Flutter List Performance Optimization",
-    "artifact": "instruction.md",
-    "sha256": "4d72fa09c9ee4ca37a82c54c52a20349b82decf7820c4c488b94c26176bab641"
+    "artifact": "lib/main.dart",
+    "sha256": "442bf7e169584fde02ada125f1b540c00f22fceb1cea2aa8c21b653d0b515333"
   },
   {
     "order_id": 20212,
@@ -278,7 +290,16 @@ function walk(dir, relBase = '') {
   return out.sort();
 }
 
-const priorHashSet = new Map(PRIOR_DELIVERED_INVENTORY.map((x) => [x.sha256, x]));
+const priorHashSet = new Map();
+const duplicatePriorHashes = [];
+for (const entry of PRIOR_DELIVERED_INVENTORY) {
+  if (priorHashSet.has(entry.sha256)) {
+    duplicatePriorHashes.push({ entry, existing: priorHashSet.get(entry.sha256) });
+  } else {
+    priorHashSet.set(entry.sha256, entry);
+  }
+}
+
 const allCurrentFiles = walk(ROOT);
 const currentHashes = {};
 const hashCollisions = [];
@@ -295,10 +316,29 @@ for (const rel of allCurrentFiles) {
 
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 const brief1 = fs.readFileSync(path.join(ROOT, 'brief/round1_initial_brief.md'), 'utf8');
+const brief2 = fs.readFileSync(path.join(ROOT, 'brief/round2_change_order.md'), 'utf8');
+const brief3 = fs.readFileSync(path.join(ROOT, 'brief/round3_change_order.md'), 'utf8');
+const refHtml = fs.readFileSync(path.join(ROOT, 'reference/index.html'), 'utf8');
 const physicsJs = fs.readFileSync(path.join(ROOT, 'reference/js/physics.js'), 'utf8');
-const hasClothScenario = /布料模拟|布料风洞|ClothSimulation/.test(readme + brief1 + physicsJs);
+const deliverableCorpus = [readme, brief1, brief2, brief3, refHtml, physicsJs].join('\n');
+const hasClothScenario = /布料模拟|布料风洞|ClothSimulation/.test(deliverableCorpus);
 
-const passed = hasClothScenario && hashCollisions.length === 0;
+// Enforce strict domain mutual-exclusion against sibling B1 topics (#12292/#11839/#9941)
+const siblingTopicHits = [];
+for (const sib of SIBLING_B1_TOPICS) {
+  const m = deliverableCorpus.match(sib.forbidden_pattern);
+  if (m) {
+    siblingTopicHits.push({ order_id: sib.order_id, topic: sib.topic, matched: m[0] });
+  }
+}
+
+const passed =
+  hasClothScenario &&
+  duplicatePriorHashes.length === 0 &&
+  priorHashSet.size === PRIOR_DELIVERED_INVENTORY.length &&
+  siblingTopicHits.length === 0 &&
+  hashCollisions.length === 0;
+
 console.log(JSON.stringify({
   check: 'E06_independence',
   status: passed ? 'PASS' : 'FAIL',
@@ -306,8 +346,12 @@ console.log(JSON.stringify({
   scenario: 'B1 Visual Coding · 物理与工程仿真 · 布料模拟 · 专家',
   has_cloth_scenario: hasClothScenario,
   current_files_hashed: allCurrentFiles.length,
-  prior_inventory_hashes_compared: PRIOR_DELIVERED_INVENTORY.length,
-  sibling_b1_topics_checked: SIBLING_B1_TOPICS.map((x) => x.order_id),
+  prior_inventory_entries_compared: PRIOR_DELIVERED_INVENTORY.length,
+  prior_inventory_unique_hashes_compared: priorHashSet.size,
+  prior_inventory_duplicate_hashes: duplicatePriorHashes,
+  prior_inventory_provenance: 'SHA256 digests extracted from previously submitted ClawHunt orders #16833, #16793, #20212, #8244 (10 unique deliverables per order)',
+  sibling_b1_topics_checked: SIBLING_B1_TOPICS.map((x) => ({ order_id: x.order_id, topic: x.topic })),
+  sibling_b1_keyword_hits: siblingTopicHits,
   hash_collisions: hashCollisions,
   current_key_asset_hashes: currentHashes
 }, null, 2));

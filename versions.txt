@@ -1,4 +1,4 @@
-# 运行环境与双架构离线包清单（versions.txt）
+# 运行环境与双架构核心源码清单（versions.txt）
 
 reference_app_runtime:
   third_party_packages: 0
@@ -11,20 +11,26 @@ reference_app_runtime:
 automated_verifier_environment:
   node_lts_tested: "v26.13.1 (compatible with any Node.js >= 18 LTS; built-in stdlib only; 0 external npm packages)"
   python_tested: "Python 3.13.15"
-  playwright_python: "playwright==1.62.0 (portable launch: BROWSER_EXECUTABLE / PATH chromium / Playwright Chromium / channel=chrome; zero hardcoded host paths)"
+  playwright_python: "playwright==1.62.0 (optional Track-B headless E2E runner; arch-dependent external dependency not bundled in the 14-file pure-source manifest)"
+  browser_launch_fallback: "BROWSER_EXECUTABLE -> PATH(chromium/chromium-browser/google-chrome/google-chrome-stable) -> Playwright Chromium -> channel=chrome -> channel=msedge"
   offline_isolation: "Reference app issues 0 network calls; browser_e2e.py blocks all non-(file|127.0.0.1|localhost|blob|data) URLs and asserts external_requests == []."
 
-dual_architecture_offline_manifest:
-  # Because all runtime and check modules are pure platform-independent HTML/CSS/JS/Python
-  # with 0 native binary packages, both x86_64 and arm64 consume the identical verified bundle.
+dual_architecture_source_manifest:
+  # Track A deliverable (reference/) and all Node/Python stdlib verifiers (E01/E03/E04/E05/E06/mutants/compliance)
+  # contain 0 native binary packages and are byte-identical across x86_64 and arm64.
+  # Track B headless browser E2E (checks/browser_e2e.py) additionally requires host-arch Playwright + Chromium/Chrome.
+  bundle_sha256_algorithm: "SHA-256 of UTF-8 concatenation of `<path>  <sha256>\n` (two spaces, LF) over the 14 offline_bundle_entries in listed order"
+  bundle_sha256_verify_cmd: "python3 -c 'import hashlib,re,pathlib; t=pathlib.Path(\"versions.txt\").read_text(); pairs=re.findall(r\"- path: ([^\\n]+)\\n\\s+bytes: \\d+\\n\\s+sha256: ([0-9a-f]{64})\",t); print(hashlib.sha256(\"\".join(f\"{p}  {h}\\n\" for p,h in pairs).encode()).hexdigest())'"
   x86_64:
-    external_binary_packages: []
+    core_deliverable_external_binary_packages: []
+    optional_e2e_arch_dependent_runner: ["playwright==1.62.0", "chromium/chrome (x86_64)"]
     offline_bundle_files: 14
-    offline_bundle_sha256: "809503b0049b333d217812810c8e744337f48048fdf5ca573f52b5dd20a88481"
+    offline_bundle_sha256: "89abfca61f1e72d4906075f7ae16593ba02e9e2d13749c0e156b81050f345a9d"
   arm64:
-    external_binary_packages: []
+    core_deliverable_external_binary_packages: []
+    optional_e2e_arch_dependent_runner: ["playwright==1.62.0", "chromium/chrome (arm64)"]
     offline_bundle_files: 14
-    offline_bundle_sha256: "809503b0049b333d217812810c8e744337f48048fdf5ca573f52b5dd20a88481"
+    offline_bundle_sha256: "89abfca61f1e72d4906075f7ae16593ba02e9e2d13749c0e156b81050f345a9d"
 
 offline_bundle_entries:
   - path: reference/index.html
@@ -58,14 +64,14 @@ offline_bundle_entries:
     bytes: 1766
     sha256: f89bc4d3c439e56f579b9ed6dddf89829662c03bfce2f041ffbc3db167746101
   - path: checks/independence.mjs
-    bytes: 11328
-    sha256: 1a03ea66d727b191422fdf157e02ebde8287bd25790d149fe948aee7a9f94f10
+    bytes: 12982
+    sha256: 5a4fdcf3f141a27a87c41c91dcae97dbe038237663f05ddd8dea37fe64a1ad4e
   - path: checks/mutants.mjs
     bytes: 2541
     sha256: c1579632f08ed72c4ddf20b823b486aac7e5daaf7a0ad726b7ea21be913ee0a2
   - path: checks/browser_e2e.py
-    bytes: 24091
-    sha256: c25f0a5371a61b154a2b33d93e7a010ebed489aaa4e76df1b3bdba645bd52e0c
+    bytes: 24976
+    sha256: eb7adf6ec415ed03e6180176df67b6c296e583dfba3fa8dfbf54c4637bb9e0f9
   - path: scripts/generate_baseline.mjs
     bytes: 5577
     sha256: b4b60764ecf7bdc4ca7bf734e9daef4001ab4597db31062754ad9b36a1d66d0f

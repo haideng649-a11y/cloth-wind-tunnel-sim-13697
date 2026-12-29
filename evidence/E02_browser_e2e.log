@@ -1,6 +1,6 @@
 {
   "check": "E02_browser_e2e",
-  "mode": "capture",
+  "mode": "read_only",
   "status": "PASS",
   "file_protocol": {
     "url_scheme": "file://",
@@ -10,7 +10,7 @@
     "passed": true
   },
   "http_protocol": {
-    "url": "http://127.0.0.1:53217/index.html",
+    "url": "http://127.0.0.1:54075/index.html",
     "console_and_page_errors": [],
     "passed": true
   },
@@ -94,8 +94,9 @@
     "V01.png": "422742e18c3d99940cbe879329f4a80094d857514fc365e8777850e4f16005ca",
     "V02.png": "4fba586a62c64b2aea26291229c60861ff05e8a9ca427ff07f61d35a9edfda6e",
     "V03.png": "4a5a5d2d6e977c47ab1fe04320199c2222987a4d900d3dbf592f3e2597e35682",
-    "V05.png": "844198cd0a4257c54dd0ddf6e6734abd3c64ee07d4068733aa744b971c715191",
-    "V04.png": "e3b90558ed4300ba67312b2071d6a0d75ab3014592299f2de437f8becc86f878"
+    "V04.png": "e3b90558ed4300ba67312b2071d6a0d75ab3014592299f2de437f8becc86f878",
+    "V05.png": "844198cd0a4257c54dd0ddf6e6734abd3c64ee07d4068733aa744b971c715191"
   },
-  "errors": []
+  "errors": [],
+  "launch_strategy": "playwright:channel=chrome"
 }

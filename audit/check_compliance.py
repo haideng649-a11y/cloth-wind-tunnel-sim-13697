@@ -42,16 +42,22 @@ EXTERNAL_URL_RE = re.compile(r"https?://(?!127\.0\.0\.1|localhost|www\.w3\.org/2
 
 findings = {"pii": [], "secret": [], "host_path": [], "reference_external_url": []}
 scanned_files = 0
+total_repo_files = 0
+binary_files_skipped = []
+self_scanner_skipped = []
 
 for path in sorted(ROOT.rglob("*")):
     if not path.is_file():
         continue
     if any(part in SKIP_DIRS for part in path.parts):
         continue
-    if path.suffix.lower() in BINARY_EXTS:
-        continue
     rel = path.relative_to(ROOT).as_posix()
+    total_repo_files += 1
+    if path.suffix.lower() in BINARY_EXTS:
+        binary_files_skipped.append(rel)
+        continue
     if rel == "audit/check_compliance.py":
+        self_scanner_skipped.append(rel)
         continue
     scanned_files += 1
     try:
@@ -69,12 +75,18 @@ for path in sorted(ROOT.rglob("*")):
             findings["reference_external_url"].append({"file": rel, "match": m.group(0)[:80]})
 
 counts = {k: len(v) for k, v in findings.items()}
-passed = all(c == 0 for c in counts.values())
+accounting_ok = (scanned_files + len(binary_files_skipped) + len(self_scanner_skipped) == total_repo_files)
+passed = all(c == 0 for c in counts.values()) and accounting_ok
 
 print(json.dumps({
     "check": "compliance_scan",
     "status": "PASS" if passed else "FAIL",
+    "total_repo_files": total_repo_files,
     "scanned_files": scanned_files,
+    "binary_files_skipped": binary_files_skipped,
+    "self_scanner_skipped": self_scanner_skipped,
+    "self_scanner_skip_reason": "audit/check_compliance.py embeds detection regex literals (/Users/, /home/, ghp_, etc.) and is excluded from self-matching to avoid false positives",
+    "accounting_ok": accounting_ok,
     "counts": counts,
     "findings": findings
 }, ensure_ascii=False, indent=2))

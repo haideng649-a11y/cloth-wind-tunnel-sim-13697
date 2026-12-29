@@ -74,14 +74,29 @@ def run_suite(capture_mode: bool):
     httpd, port = start_local_server()
     try:
         with sync_playwright() as pw:
-            custom_bin = os.environ.get("BROWSER_EXECUTABLE") or shutil.which("chromium") or shutil.which("google-chrome")
-            if custom_bin:
-                browser = pw.chromium.launch(headless=True, executable_path=custom_bin)
-            else:
+            launch_candidates = []
+            env_bin = os.environ.get("BROWSER_EXECUTABLE")
+            if env_bin:
+                launch_candidates.append(("env:BROWSER_EXECUTABLE", {"headless": True, "executable_path": env_bin}))
+            for bin_name in ("chromium", "chromium-browser", "google-chrome", "google-chrome-stable"):
+                found = shutil.which(bin_name)
+                if found:
+                    launch_candidates.append((f"path:{bin_name}", {"headless": True, "executable_path": found}))
+            launch_candidates.append(("playwright:default", {"headless": True}))
+            launch_candidates.append(("playwright:channel=chrome", {"headless": True, "channel": "chrome"}))
+            launch_candidates.append(("playwright:channel=msedge", {"headless": True, "channel": "msedge"}))
+
+            browser = None
+            launch_errors = []
+            for strategy, kwargs in launch_candidates:
                 try:
-                    browser = pw.chromium.launch(headless=True)
-                except Exception:
-                    browser = pw.chromium.launch(headless=True, channel="chrome")
+                    browser = pw.chromium.launch(**kwargs)
+                    report["launch_strategy"] = strategy
+                    break
+                except Exception as exc:
+                    launch_errors.append(f"{strategy}: {exc}")
+            if browser is None:
+                raise RuntimeError("All Chromium launch strategies failed: " + " | ".join(launch_errors))
 
             # -----------------------------------------------------------------
             # 1. Desktop 1440x900 DPR 1 over direct file:// (offline)

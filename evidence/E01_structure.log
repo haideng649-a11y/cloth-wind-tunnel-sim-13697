@@ -28,8 +28,8 @@
     },
     {
       "path": "versions.txt",
-      "bytes": 3210,
-      "sha256": "e8c9cfee18c167af9461fb241c87cab21f39e268d0cf230d032063a073771820"
+      "bytes": 4187,
+      "sha256": "4e5218c0ff0673acd4503cef18d92424db5ce5bd7305b1d23f4081d6ab7893ff"
     },
     {
       "path": "brief/README.md",
@@ -153,8 +153,8 @@
     },
     {
       "path": "checks/independence.mjs",
-      "bytes": 11328,
-      "sha256": "1a03ea66d727b191422fdf157e02ebde8287bd25790d149fe948aee7a9f94f10"
+      "bytes": 12982,
+      "sha256": "5a4fdcf3f141a27a87c41c91dcae97dbe038237663f05ddd8dea37fe64a1ad4e"
     },
     {
       "path": "checks/mutants.mjs",
@@ -163,8 +163,8 @@
     },
     {
       "path": "checks/browser_e2e.py",
-      "bytes": 24091,
-      "sha256": "c25f0a5371a61b154a2b33d93e7a010ebed489aaa4e76df1b3bdba645bd52e0c"
+      "bytes": 24976,
+      "sha256": "eb7adf6ec415ed03e6180176df67b6c296e583dfba3fa8dfbf54c4637bb9e0f9"
     },
     {
       "path": "scripts/generate_baseline.mjs",
@@ -183,8 +183,8 @@
     },
     {
       "path": "audit/check_compliance.py",
-      "bytes": 2680,
-      "sha256": "198f3310f826e2713a078f107767e71508f62f2ceb636f4f1f547307ca43dd40"
+      "bytes": 3348,
+      "sha256": "5c1a83a4a70c95a632c9d7858af0bde964bca016d18d807251ca675a56b00210"
     },
     {
       "path": "evidence/screenshots/V01.png",

@@ -5,12 +5,25 @@
   "scenario": "B1 Visual Coding · 物理与工程仿真 · 布料模拟 · 专家",
   "has_cloth_scenario": true,
   "current_files_hashed": 51,
-  "prior_inventory_hashes_compared": 40,
+  "prior_inventory_entries_compared": 40,
+  "prior_inventory_unique_hashes_compared": 40,
+  "prior_inventory_duplicate_hashes": [],
+  "prior_inventory_provenance": "SHA256 digests extracted from previously submitted ClawHunt orders #16833, #16793, #20212, #8244 (10 unique deliverables per order)",
   "sibling_b1_topics_checked": [
-    12292,
-    11839,
-    9941
+    {
+      "order_id": 12292,
+      "topic": "Modular Magnetic Desk Lamp 45s Procedural Video"
+    },
+    {
+      "order_id": 11839,
+      "topic": "Four Seasons Messenger Hand-Drawn SVG Animation"
+    },
+    {
+      "order_id": 9941,
+      "topic": "Gear Workshop Expert Platformer Game"
+    }
   ],
+  "sibling_b1_keyword_hits": [],
   "hash_collisions": [],
   "current_key_asset_hashes": {
     "README.md": "bd9a993a4d5cf7d32cbc635550f38d4324880581776d325bc0ee44dedab8326c",
