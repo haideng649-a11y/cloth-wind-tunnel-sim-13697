@@ -127,8 +127,8 @@
     },
     {
       "path": "evidence/E06_independence.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 1512,
+      "sha256": "515bdc2dcd62ae529037f24c92c7779a83765d3d67e0896dd020fbdd1889599c"
     },
     {
       "path": "evidence/baseline_parity.log",
