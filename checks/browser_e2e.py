@@ -393,7 +393,18 @@ def run_suite(capture_mode: bool):
             # 2. Mobile 390x844 full-page (V04) + Reduced Motion + HTTP launch
             # -----------------------------------------------------------------
             ctx_mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=1, reduced_motion="reduce")
-            ctx_mob.route("**/*", block_external)
+            http_external_reqs = []
+
+            def block_http_external(route):
+                url = route.request.url
+                if url.startswith(("file://", "http://127.0.0.1", "http://localhost", "blob:", "data:")):
+                    route.continue_()
+                else:
+                    http_external_reqs.append(url)
+                    external_reqs.append(url)
+                    route.abort()
+
+            ctx_mob.route("**/*", block_http_external)
             p_mob = ctx_mob.new_page()
             mob_errs = []
             p_mob.on("console", lambda m: mob_errs.append(m.text) if m.type == "error" else None)
@@ -424,7 +435,8 @@ def run_suite(capture_mode: bool):
             report["http_protocol"] = {
                 "url": f"http://127.0.0.1:{port}/index.html",
                 "console_and_page_errors": mob_errs,
-                "passed": len(mob_errs) == 0
+                "external_requests": http_external_reqs,
+                "passed": len(mob_errs) == 0 and len(http_external_reqs) == 0
             }
             report["accessibility"] = {
                 **a11y,
@@ -432,6 +444,12 @@ def run_suite(capture_mode: bool):
             }
             ctx_mob.close()
             browser.close()
+            # Session-end unified external network check across BOTH file:// and http:// contexts
+            report["session_external_requests"] = list(external_reqs)
+            if external_reqs:
+                report["file_protocol"]["passed"] = False
+                report["http_protocol"]["passed"] = False
+                report["errors"].append(f"External network requests detected across sessions: {external_reqs}")
     finally:
         httpd.shutdown()
 

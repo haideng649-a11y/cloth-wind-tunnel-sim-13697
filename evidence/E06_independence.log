@@ -23,6 +23,11 @@
       "topic": "Gear Workshop Expert Platformer Game"
     }
   ],
+  "sibling_b1_scanned_text_files": 44,
+  "sibling_b1_excluded_self_files": [
+    "checks/independence.mjs",
+    "evidence/E06_independence.log"
+  ],
   "sibling_b1_keyword_hits": [],
   "hash_collisions": [],
   "current_key_asset_hashes": {

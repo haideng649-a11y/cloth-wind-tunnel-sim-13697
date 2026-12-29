@@ -316,19 +316,25 @@ for (const rel of allCurrentFiles) {
 
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 const brief1 = fs.readFileSync(path.join(ROOT, 'brief/round1_initial_brief.md'), 'utf8');
-const brief2 = fs.readFileSync(path.join(ROOT, 'brief/round2_change_order.md'), 'utf8');
-const brief3 = fs.readFileSync(path.join(ROOT, 'brief/round3_change_order.md'), 'utf8');
-const refHtml = fs.readFileSync(path.join(ROOT, 'reference/index.html'), 'utf8');
 const physicsJs = fs.readFileSync(path.join(ROOT, 'reference/js/physics.js'), 'utf8');
-const deliverableCorpus = [readme, brief1, brief2, brief3, refHtml, physicsJs].join('\n');
-const hasClothScenario = /布料模拟|布料风洞|ClothSimulation/.test(deliverableCorpus);
+const hasClothScenario = /布料模拟|布料风洞|ClothSimulation/.test([readme, brief1, physicsJs].join('\n'));
 
 // Enforce strict domain mutual-exclusion against sibling B1 topics (#12292/#11839/#9941)
+// across ALL non-binary tracked text files (excluding only this script & its own log which name sibling topics).
+const BINARY_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif', '.ico', '.woff', '.woff2']);
+const SIBLING_SCAN_EXCLUDED = new Set(['checks/independence.mjs', 'evidence/E06_independence.log']);
+const siblingScannedFiles = [];
 const siblingTopicHits = [];
-for (const sib of SIBLING_B1_TOPICS) {
-  const m = deliverableCorpus.match(sib.forbidden_pattern);
-  if (m) {
-    siblingTopicHits.push({ order_id: sib.order_id, topic: sib.topic, matched: m[0] });
+for (const rel of allCurrentFiles) {
+  if (SIBLING_SCAN_EXCLUDED.has(rel)) continue;
+  if (BINARY_EXTS.has(path.extname(rel).toLowerCase())) continue;
+  siblingScannedFiles.push(rel);
+  const text = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+  for (const sib of SIBLING_B1_TOPICS) {
+    const m = text.match(sib.forbidden_pattern);
+    if (m) {
+      siblingTopicHits.push({ file: rel, order_id: sib.order_id, topic: sib.topic, matched: m[0] });
+    }
   }
 }
 
@@ -351,6 +357,8 @@ console.log(JSON.stringify({
   prior_inventory_duplicate_hashes: duplicatePriorHashes,
   prior_inventory_provenance: 'SHA256 digests extracted from previously submitted ClawHunt orders #16833, #16793, #20212, #8244 (10 unique deliverables per order)',
   sibling_b1_topics_checked: SIBLING_B1_TOPICS.map((x) => ({ order_id: x.order_id, topic: x.topic })),
+  sibling_b1_scanned_text_files: siblingScannedFiles.length,
+  sibling_b1_excluded_self_files: [...SIBLING_SCAN_EXCLUDED],
   sibling_b1_keyword_hits: siblingTopicHits,
   hash_collisions: hashCollisions,
   current_key_asset_hashes: currentHashes

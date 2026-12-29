@@ -10,8 +10,9 @@
     "passed": true
   },
   "http_protocol": {
-    "url": "http://127.0.0.1:54290/index.html",
+    "url": "http://127.0.0.1:54740/index.html",
     "console_and_page_errors": [],
+    "external_requests": [],
     "passed": true
   },
   "functional_gates": {
@@ -98,5 +99,6 @@
     "V05.png": "844198cd0a4257c54dd0ddf6e6734abd3c64ee07d4068733aa744b971c715191"
   },
   "errors": [],
-  "launch_strategy": "playwright:channel=chrome"
+  "launch_strategy": "playwright:channel=chrome",
+  "session_external_requests": []
 }

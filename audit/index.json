@@ -67,8 +67,8 @@
     },
     {
       "path": "checks/browser_e2e.py",
-      "bytes": 24976,
-      "sha256": "eb7adf6ec415ed03e6180176df67b6c296e583dfba3fa8dfbf54c4637bb9e0f9"
+      "bytes": 25916,
+      "sha256": "eb554afbe183998e06957bf78fa8a03e8c763cdf314e6fd1b7c215cd6d6e541b"
     },
     {
       "path": "checks/coverage.mjs",
@@ -77,8 +77,8 @@
     },
     {
       "path": "checks/independence.mjs",
-      "bytes": 12982,
-      "sha256": "5a4fdcf3f141a27a87c41c91dcae97dbe038237663f05ddd8dea37fe64a1ad4e"
+      "bytes": 13380,
+      "sha256": "cc369e70ec88a5ecba97cd65b9344940a82b409400b05596de95932513305110"
     },
     {
       "path": "checks/licenses.mjs",
@@ -103,12 +103,12 @@
     {
       "path": "evidence/E01_structure.log",
       "bytes": 6579,
-      "sha256": "39b9786209429baf893ea06b64f0d22d79e5c0dee4530569aa8c01d9a8b589d6"
+      "sha256": "de14004533de76a8d274aa8be25825380eebe1a2afc832581459238f06cbebfb"
     },
     {
       "path": "evidence/E02_browser_e2e.log",
-      "bytes": 2578,
-      "sha256": "3e6caae01222a95c14acc0fb204a0d462a475831b358df67dcd76787067243ab"
+      "bytes": 2642,
+      "sha256": "c52294d30f2ee341a10184cd9bb71c854c583e97b4def9c9c2de3bf455106ec2"
     },
     {
       "path": "evidence/E03_coverage.log",
@@ -117,8 +117,8 @@
     },
     {
       "path": "evidence/E04_metrics.log",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      "bytes": 2527,
+      "sha256": "6813271636a40bcbaf09575ca4aab612dc2bd35bec73f3ab5c3b710a727d50a0"
     },
     {
       "path": "evidence/E05_licenses.log",
@@ -127,8 +127,8 @@
     },
     {
       "path": "evidence/E06_independence.log",
-      "bytes": 1512,
-      "sha256": "515bdc2dcd62ae529037f24c92c7779a83765d3d67e0896dd020fbdd1889599c"
+      "bytes": 1661,
+      "sha256": "3f3d4f3230d526d0001ddea997d218beae1291ede7256aaac879ecadc93fab39"
     },
     {
       "path": "evidence/baseline_parity.log",
@@ -143,7 +143,7 @@
     {
       "path": "evidence/mutants.log",
       "bytes": 1370,
-      "sha256": "fc2b3179ca083d75ceb2b368de5234551478f14c25c02474df658e15adf64cd6"
+      "sha256": "2ffda7b709f3089a57da2c2b6d14eacee1c5870d1c46dfa8f521e579022fad23"
     },
     {
       "path": "evidence/screenshots/V01.png",
@@ -263,7 +263,7 @@
     {
       "path": "versions.txt",
       "bytes": 4187,
-      "sha256": "4e5218c0ff0673acd4503cef18d92424db5ce5bd7305b1d23f4081d6ab7893ff"
+      "sha256": "8f4c7b9b7aa7a5c8e097194b7da88786d6fab498e04832764574873257361282"
     }
   ]
 }
