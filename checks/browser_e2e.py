@@ -21,7 +21,9 @@ import argparse
 import hashlib
 import http.server
 import json
+import os
 import pathlib
+import shutil
 import socketserver
 import sys
 import tempfile
@@ -72,11 +74,14 @@ def run_suite(capture_mode: bool):
     httpd, port = start_local_server()
     try:
         with sync_playwright() as pw:
-            launch_kwargs = {"headless": True}
-            chrome_path = pathlib.Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-            if chrome_path.exists():
-                launch_kwargs["executable_path"] = str(chrome_path)
-            browser = pw.chromium.launch(**launch_kwargs)
+            custom_bin = os.environ.get("BROWSER_EXECUTABLE") or shutil.which("chromium") or shutil.which("google-chrome")
+            if custom_bin:
+                browser = pw.chromium.launch(headless=True, executable_path=custom_bin)
+            else:
+                try:
+                    browser = pw.chromium.launch(headless=True)
+                except Exception:
+                    browser = pw.chromium.launch(headless=True, channel="chrome")
 
             # -----------------------------------------------------------------
             # 1. Desktop 1440x900 DPR 1 over direct file:// (offline)

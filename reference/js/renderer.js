@@ -136,21 +136,20 @@
     // 5. Cloth mesh triangles (normal-lit or strain heatmap)
     this._drawCloth(ctx, sim, hoverIndex, ui);
 
-    // 6. On-canvas engineering HUD badge
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
-    ctx.fillRect(14, 14, 332, 34);
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(14, 14, 332, 34);
-    ctx.fillStyle = '#E2E8F0';
+    // 6. On-canvas engineering HUD badge (dynamic width prevents right-edge clipping)
     ctx.font = '12px ui-monospace, SFMono-Regular, Menlo, monospace';
     const m = sim.lastMetrics || sim.computeMetrics();
-    ctx.fillText(
+    const hudText =
       'Step ' + m.step + ' | ' + sim.material.id.toUpperCase() +
-      ' | Wind ' + m.wind_speed.toFixed(1) + 'm/s | Strain ' + m.max_strain_pct.toFixed(2) + '%',
-      24,
-      35
-    );
+      ' | Wind ' + m.wind_speed.toFixed(1) + 'm/s | Strain ' + m.max_strain_pct.toFixed(2) + '%';
+    const hudW = Math.max(336, Math.ceil(ctx.measureText(hudText).width) + 22);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
+    ctx.fillRect(14, 14, hudW, 34);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(14, 14, hudW, 34);
+    ctx.fillStyle = '#E2E8F0';
+    ctx.fillText(hudText, 24, 35);
   };
 
   ClothRenderer.prototype._drawWindField = function (ctx, sim, W, ui) {

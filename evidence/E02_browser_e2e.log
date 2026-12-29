@@ -1,6 +1,6 @@
 {
   "check": "E02_browser_e2e",
-  "mode": "read_only",
+  "mode": "capture",
   "status": "PASS",
   "file_protocol": {
     "url_scheme": "file://",
@@ -10,7 +10,7 @@
     "passed": true
   },
   "http_protocol": {
-    "url": "http://127.0.0.1:52435/index.html",
+    "url": "http://127.0.0.1:53217/index.html",
     "console_and_page_errors": [],
     "passed": true
   },
@@ -40,7 +40,7 @@
       "visShaded1": false,
       "visHeatmap": true,
       "visShaded2": false,
-      "diffShadedHeatmap": 25915,
+      "diffShadedHeatmap": 25901,
       "diffRestore": 0
     },
     "F03_corner": {
@@ -91,11 +91,11 @@
     "passed": true
   },
   "screenshots": {
-    "V01.png": "6eb45fc7b84428b19659e6c380de0c25c8d64b758f6cf0f6b3dbd11a4b757d00",
-    "V02.png": "f439c89357ab1efa381508a27aa631cc821e71425e0742910f03069a2d8a57d8",
-    "V03.png": "d8eb1cbed167593dc153c6e1ce0bd3b6156c73110beac78c8645206aba8053ba",
-    "V04.png": "6ce223119ba4fc5a44faa49cae4700f68c3ef1ffeb07871fb74c789014e1618e",
-    "V05.png": "5a87be8da99c0b2a7c5a43f918248ff8799b5f34e8502bb3fca80d35013d82c6"
+    "V01.png": "422742e18c3d99940cbe879329f4a80094d857514fc365e8777850e4f16005ca",
+    "V02.png": "4fba586a62c64b2aea26291229c60861ff05e8a9ca427ff07f61d35a9edfda6e",
+    "V03.png": "4a5a5d2d6e977c47ab1fe04320199c2222987a4d900d3dbf592f3e2597e35682",
+    "V05.png": "844198cd0a4257c54dd0ddf6e6734abd3c64ee07d4068733aa744b971c715191",
+    "V04.png": "e3b90558ed4300ba67312b2071d6a0d75ab3014592299f2de437f8becc86f878"
   },
   "errors": []
 }

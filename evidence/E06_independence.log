@@ -4,7 +4,13 @@
   "order_id": 13697,
   "scenario": "B1 Visual Coding · 物理与工程仿真 · 布料模拟 · 专家",
   "has_cloth_scenario": true,
-  "prior_inventory_hashes_compared": 6,
+  "current_files_hashed": 51,
+  "prior_inventory_hashes_compared": 40,
+  "sibling_b1_topics_checked": [
+    12292,
+    11839,
+    9941
+  ],
   "hash_collisions": [],
   "current_key_asset_hashes": {
     "README.md": "bd9a993a4d5cf7d32cbc635550f38d4324880581776d325bc0ee44dedab8326c",

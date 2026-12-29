@@ -298,9 +298,7 @@
   mainCanvas.addEventListener('pointermove', function (ev) {
     const pos = canvasCoords(ev);
     if (draggingSphere) {
-      const r = sim.sphere.radius;
-      sim.sphere.x = Math.max(r + 12, Math.min(Scene.SCENE_CONFIG.canvasWidth - r - 12, pos.x));
-      sim.sphere.y = Math.max(r + 12, Math.min(sim.floorY - r - 4, pos.y));
+      sim.setParams({ sphereX: pos.x, sphereY: pos.y });
       renderAll();
       return;
     }
