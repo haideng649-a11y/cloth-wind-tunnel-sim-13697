@@ -108,7 +108,7 @@
     {
       "path": "evidence/E02_browser_e2e.log",
       "bytes": 2578,
-      "sha256": "89c99860cee92ec6e9b8428d9dd8a4dc88d83a1624d1615fb584df34055f5f58"
+      "sha256": "3e6caae01222a95c14acc0fb204a0d462a475831b358df67dcd76787067243ab"
     },
     {
       "path": "evidence/E03_coverage.log",
@@ -143,7 +143,7 @@
     {
       "path": "evidence/mutants.log",
       "bytes": 1370,
-      "sha256": "05c39af4366b98a86ec0eaac07138a9b8c3d8c5831e7e4612493a0f652a45549"
+      "sha256": "fc2b3179ca083d75ceb2b368de5234551478f14c25c02474df658e15adf64cd6"
     },
     {
       "path": "evidence/screenshots/V01.png",
