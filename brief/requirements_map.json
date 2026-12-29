@@ -1,0 +1,151 @@
+{
+  "task_id": "cloth-wind-tunnel-sim-13697",
+  "problem_id": 13697,
+  "title": "可交互布料风洞实验台 (Interactive Cloth Wind-Tunnel Simulation Lab)",
+  "requirements": [
+    {
+      "id": "REQ-01",
+      "round": 1,
+      "summary": "21x13 质点-弹簧布料网格（结构/剪切/弯曲三类约束）与窗帘/旗帜双挂载模式",
+      "implementation_files": ["reference/js/physics.js", "reference/js/scene.js", "reference/index.html"],
+      "ui_selectors": ["#mount-select", "#wind-canvas"],
+      "rubric_ids": ["F01", "Q01", "V01"]
+    },
+    {
+      "id": "REQ-02",
+      "round": 1,
+      "summary": "可调风速/风向/阵风/重力滑杆，风力按布料局部面法线投影计算",
+      "implementation_files": ["reference/js/physics.js", "reference/js/app.js", "reference/index.html"],
+      "ui_selectors": ["#wind-speed", "#wind-angle", "#gravity-slider", "#gust-toggle"],
+      "rubric_ids": ["F02", "Q04"]
+    },
+    {
+      "id": "REQ-03",
+      "round": 1,
+      "summary": "支持拖拽布角/任意质点与钉住/解除任意质点并高亮显示钉点",
+      "implementation_files": ["reference/js/physics.js", "reference/js/app.js", "reference/js/renderer.js"],
+      "ui_selectors": ["#pin-mode-toggle", "#wind-canvas"],
+      "rubric_ids": ["F03", "V02"]
+    },
+    {
+      "id": "REQ-04",
+      "round": 1,
+      "summary": "零外部依赖、零网络请求、离线双击 file:// 启动与左侧视口+右侧面板布局",
+      "implementation_files": ["reference/index.html", "reference/styles.css", "reference/README.md"],
+      "ui_selectors": [".lab-layout", ".viewport-panel", ".control-panel"],
+      "rubric_ids": ["F08", "V01", "V04"]
+    },
+    {
+      "id": "REQ-05",
+      "round": 2,
+      "summary": "丝绸/棉布/帆布三种面料物理参数对照，同风速末端位移与刚度序一致",
+      "implementation_files": ["inputs/materials.json", "reference/js/scene.js", "reference/js/physics.js"],
+      "ui_selectors": ["#material-select", "#material-specs"],
+      "rubric_ids": ["F04", "Q04"]
+    },
+    {
+      "id": "REQ-06",
+      "round": 2,
+      "summary": "空间哈希宽相 + 碰撞球体（开关/拖拽/调半径）与风洞地面防穿透碰撞",
+      "implementation_files": ["reference/js/physics.js", "reference/js/renderer.js", "reference/js/app.js"],
+      "ui_selectors": ["#sphere-toggle", "#sphere-radius"],
+      "rubric_ids": ["F05", "Q07", "V03"]
+    },
+    {
+      "id": "REQ-07",
+      "round": 2,
+      "summary": "织物法向明暗视图与形变拉伸热力着色视图切换及图例",
+      "implementation_files": ["reference/js/renderer.js", "reference/js/app.js", "inputs/palette.json"],
+      "ui_selectors": ["#view-mode-select", "#heatmap-legend"],
+      "rubric_ids": ["F06", "V02", "V05"]
+    },
+    {
+      "id": "REQ-08",
+      "round": 2,
+      "summary": "约束迭代次数可调（4-24），标称参数下最大拉伸率 <= 5% 且零数值发散",
+      "implementation_files": ["reference/js/physics.js", "reference/index.html"],
+      "ui_selectors": ["#iterations-slider"],
+      "rubric_ids": ["Q03"]
+    },
+    {
+      "id": "REQ-09",
+      "round": 3,
+      "summary": "固定步长 1/120s 子步进与渲染解耦、确定性 Mulberry32 PRNG",
+      "implementation_files": ["reference/js/physics.js", "reference/js/app.js"],
+      "ui_selectors": ["#step-counter"],
+      "rubric_ids": ["Q06"]
+    },
+    {
+      "id": "REQ-10",
+      "round": 3,
+      "summary": "播放/暂停/单步/确定性重置按钮，重置后运行轨迹哈希与首次完全一致",
+      "implementation_files": ["reference/js/app.js", "reference/js/physics.js", "reference/index.html"],
+      "ui_selectors": ["#btn-play-pause", "#btn-step", "#btn-reset"],
+      "rubric_ids": ["F07", "Q06"]
+    },
+    {
+      "id": "REQ-11",
+      "round": 3,
+      "summary": "实时总能量与形变双曲线图表；无风 600 步总能量单调衰减、静垂坐标误差 <= 2px",
+      "implementation_files": ["reference/js/renderer.js", "reference/js/physics.js", "inputs/reference.csv"],
+      "ui_selectors": ["#telemetry-canvas", "#readout-energy", "#readout-strain"],
+      "rubric_ids": ["Q01", "Q02", "V03"]
+    },
+    {
+      "id": "REQ-12",
+      "round": 3,
+      "summary": "CSV 实验记录一键导出，数据行数与仿真步数严格相等",
+      "implementation_files": ["reference/js/physics.js", "reference/js/app.js", "reference/index.html"],
+      "ui_selectors": ["#btn-export-csv"],
+      "rubric_ids": ["F07", "Q05"]
+    },
+    {
+      "id": "REQ-13",
+      "round": 3,
+      "summary": "加载 inputs/wind.json 风场预设按钮并可视化风向气流矢量",
+      "implementation_files": ["inputs/wind.json", "reference/js/scene.js", "reference/js/renderer.js"],
+      "ui_selectors": [".wind-presets"],
+      "rubric_ids": ["F02", "V02"]
+    },
+    {
+      "id": "REQ-14",
+      "round": 3,
+      "summary": "键盘可达+焦点可见、prefers-reduced-motion 降级、色盲安全配色、移动端触控 >=44px",
+      "implementation_files": ["reference/styles.css", "reference/index.html", "reference/js/app.js"],
+      "ui_selectors": ["#reduced-motion-toggle"],
+      "rubric_ids": ["F09", "V05"]
+    },
+    {
+      "id": "REQ-15",
+      "round": 3,
+      "summary": "引擎/场景/渲染/界面四模块分离、关键算法注释清晰、file:// 零控制台报错",
+      "implementation_files": ["reference/js/physics.js", "reference/js/scene.js", "reference/js/renderer.js", "reference/js/app.js"],
+      "ui_selectors": ["#wind-canvas"],
+      "rubric_ids": ["F08"]
+    },
+    {
+      "id": "REQ-16",
+      "round": 3,
+      "summary": "全原创素材逐文件登记于 LICENSES.md，授权覆盖 AI 训练评测与改写，无隐私凭证",
+      "implementation_files": ["LICENSES.md", "SOURCES.md", "THIRD_PARTY_NOTICES.md"],
+      "ui_selectors": [],
+      "rubric_ids": ["F10"]
+    },
+    {
+      "id": "REQ-17",
+      "round": 3,
+      "summary": "三栏二元可判定 Rubric 与可重生成基线脚本",
+      "implementation_files": ["rubric/RUBRIC.md", "scripts/generate_baseline.mjs", "rubric/baseline_hashes.json"],
+      "ui_selectors": [],
+      "rubric_ids": ["Q01", "Q06"]
+    },
+    {
+      "id": "REQ-18",
+      "round": 3,
+      "summary": "独立只读检查脚本 E01-E06 与故障变体杀伤验证",
+      "implementation_files": ["checks/structure.mjs", "checks/coverage.mjs", "checks/metrics.mjs", "checks/licenses.mjs", "checks/independence.mjs", "checks/mutants.mjs", "checks/browser_e2e.py"],
+      "ui_selectors": [],
+      "rubric_ids": ["Q01", "Q02", "Q03", "Q04", "Q05", "Q06", "Q07"]
+    }
+  ]
+}

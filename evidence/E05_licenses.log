@@ -1,0 +1,8 @@
+{
+  "check": "E05_licenses",
+  "status": "PASS",
+  "checked_files": 51,
+  "unregistered": [],
+  "has_training_and_derivative_grant": true,
+  "has_spdx_licenses": true
+}

@@ -1,0 +1,13 @@
+{
+  "check": "E03_coverage",
+  "status": "PASS",
+  "requirements_total": 18,
+  "requirements_covered": 18,
+  "coverage_pct": 100,
+  "parity": {
+    "materials": true,
+    "wind": true,
+    "palette": true
+  },
+  "errors": []
+}

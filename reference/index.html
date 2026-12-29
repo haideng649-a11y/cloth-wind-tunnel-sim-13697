@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可交互布料风洞实验台 · Cloth Wind-Tunnel Simulation Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-title-group">
+      <h1>可交互布料风洞实验台 · Cloth Wind-Tunnel Lab</h1>
+      <p class="lab-subtitle">固定子步长 1/120 s · Verlet 质点-弹簧约束 · 空间哈希碰撞 · 离线确定性仿真</p>
+    </div>
+    <div class="header-actions" role="toolbar" aria-label="仿真播放与导出控制">
+      <button id="btn-play-pause" type="button" class="btn-primary" aria-pressed="true">暂停 (Space)</button>
+      <button id="btn-step" type="button">单步 (+1)</button>
+      <button id="btn-reset" type="button">重置 (R)</button>
+      <button id="btn-export-csv" type="button">导出 CSV</button>
+    </div>
+  </header>
+
+  <main class="lab-layout">
+    <section class="viewport-panel" aria-label="风洞主视口与实时曲线">
+      <div class="canvas-card">
+        <canvas id="wind-canvas" width="880" height="540" tabindex="0"
+          aria-label="布料风洞仿真画布：可拖拽布角、Shift加点击钉住任意点、开启碰撞球后可拖动球体"></canvas>
+        <p class="canvas-hint">
+          操作提示：直接拖拽布角或任意质点；<strong>Shift + 点击</strong>（或开启右侧钉点模式）钉住/释放任意点；开启碰撞球后可直接在画布内拖动球体位置；键盘支持 Space 暂停、<code>.</code> 单步、R 重置、左右方向键调风速、上下方向键调风向角。
+        </p>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h2>实时机械能与形变曲线</h2>
+          <span class="lab-subtitle">虚红线 = 5.0% 拉伸率警戒线</span>
+        </div>
+        <canvas id="telemetry-canvas" width="840" height="176"
+          aria-label="总能量、最大拉伸率与末端位移实时曲线图"></canvas>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="风洞参数与面料对照控制面板">
+      <section class="control-section">
+        <h2>1. 织物面料与挂载</h2>
+        <div class="field-row">
+          <label class="field-label-line" for="material-select"><span>面料预设</span></label>
+          <select id="material-select">
+            <option value="silk">丝绸 (Silk · 轻质高垂坠)</option>
+            <option value="cotton" selected>棉布 (Cotton · 均衡机织)</option>
+            <option value="canvas">帆布 (Canvas · 厚重高刚度)</option>
+          </select>
+          <div id="material-specs" class="material-specs"></div>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="mount-select"><span>挂载姿态</span></label>
+          <select id="mount-select">
+            <option value="curtain" selected>窗帘顶挂 (Curtain · 顶边 6 钉点)</option>
+            <option value="flag">旗杆侧挂 (Flag · 左边 5 钉点)</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="view-mode-select"><span>着色视图</span></label>
+          <select id="view-mode-select">
+            <option value="shaded" selected>织物法向明暗 (Shaded)</option>
+            <option value="heatmap">形变拉伸热力图 (Strain Heatmap)</option>
+          </select>
+          <div id="heatmap-legend" class="heatmap-legend" aria-label="色盲安全拉伸率图例"></div>
+        </div>
+      </section>
+
+      <section class="control-section">
+        <h2>2. 风洞气流与重力参数</h2>
+        <div id="wind-presets" class="wind-presets" role="group" aria-label="风场预设"></div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="wind-speed">
+            <span>风速</span><span id="wind-speed-val">10.0 m/s</span>
+          </label>
+          <input id="wind-speed" type="range" min="0" max="18" step="0.5" value="10">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="wind-angle">
+            <span>风向角</span><span id="wind-angle-val">0°</span>
+          </label>
+          <input id="wind-angle" type="range" min="-45" max="45" step="1" value="0">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="gravity-slider">
+            <span>重力加速度</span><span id="gravity-val">9.81 m/s²</span>
+          </label>
+          <input id="gravity-slider" type="range" min="0" max="18" step="0.01" value="9.81">
+        </div>
+
+        <div class="field-row">
+          <label class="field-label-line" for="iterations-slider">
+            <span>约束求解迭代次数</span><span id="iterations-val">16</span>
+          </label>
+          <input id="iterations-slider" type="range" min="4" max="24" step="1" value="16">
+        </div>
+
+        <label class="toggle-row" for="gust-toggle">
+          <span>开启确定性阵风湍流</span>
+          <input id="gust-toggle" type="checkbox">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <h2>3. 交互、碰撞球与无障碍</h2>
+        <label class="toggle-row" for="pin-mode-toggle">
+          <span>钉点模式（点击固定/解钉任意质点）</span>
+          <input id="pin-mode-toggle" type="checkbox">
+        </label>
+
+        <label class="toggle-row" for="sphere-toggle">
+          <span>放置风洞碰撞球（空间哈希防穿透）</span>
+          <input id="sphere-toggle" type="checkbox">
+        </label>
+
+        <div class="field-row">
+          <label class="field-label-line" for="sphere-radius">
+            <span>碰撞球半径</span><span id="sphere-radius-val">52 px</span>
+          </label>
+          <input id="sphere-radius" type="range" min="28" max="96" step="2" value="52">
+        </div>
+
+        <label class="toggle-row" for="reduced-motion-toggle">
+          <span>低动效 / 静态预览 (Reduced Motion)</span>
+          <input id="reduced-motion-toggle" type="checkbox">
+        </label>
+      </section>
+
+      <section class="control-section">
+        <h2>4. 实时教学读数</h2>
+        <div class="readout-grid">
+          <div class="readout-box">
+            <span class="label">仿真步数 / 时间</span>
+            <span id="step-counter" class="value">0 (0.00 s)</span>
+          </div>
+          <div class="readout-box">
+            <span class="label">总机械能 E</span>
+            <span id="readout-energy" class="value">0.000 J</span>
+          </div>
+          <div class="readout-box">
+            <span class="label">最大拉伸率</span>
+            <span id="readout-strain" class="value">0.00 %</span>
+          </div>
+          <div class="readout-box">
+            <span class="label">末端位移 (Tip)</span>
+            <span id="readout-tip" class="value">0.0 px</span>
+          </div>
+        </div>
+        <div class="readout-box" style="margin-top:8px;">
+          <span class="label">当前质点状态确定性指纹 (FNV-1a)</span>
+          <span id="readout-hash" class="value">0000000000000000</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="status-live" class="sr-only" role="status" aria-live="polite"></div>
+
+  <script src="js/scene.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

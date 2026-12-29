@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "standard": "Colorblind-safe Okabe-Ito derived engineering lab palette (WCAG AA contrast >= 4.5:1 for UI text)",
+  "ui": {
+    "bg_page": "#F4F6F9",
+    "bg_panel": "#FFFFFF",
+    "bg_viewport": "#0F172A",
+    "bg_viewport_grid": "#1E293B",
+    "border_subtle": "#CBD5E1",
+    "text_primary": "#0F172A",
+    "text_secondary": "#334155",
+    "focus_ring": "#D55E00",
+    "pin_marker": "#D55E00",
+    "pin_stroke": "#FFFFFF",
+    "sphere_fill": "#64748B",
+    "sphere_highlight": "#E2E8F0",
+    "floor_line": "#94A3B8",
+    "wind_arrow": "#38BDF8"
+  },
+  "curves": {
+    "total_energy": "#0072B2",
+    "kinetic_energy": "#E69F00",
+    "elastic_energy": "#CC79A7",
+    "max_strain": "#D55E00",
+    "tip_displacement": "#009E73"
+  },
+  "strain_heatmap_stops": [
+    { "strain_pct": 0.0, "color": "#0072B2", "label": "0% 零拉伸" },
+    { "strain_pct": 1.5, "color": "#56B4E9", "label": "1.5% 低应变" },
+    { "strain_pct": 3.0, "color": "#F0E442", "label": "3.0% 中应变" },
+    { "strain_pct": 4.2, "color": "#E69F00", "label": "4.2% 高应变" },
+    { "strain_pct": 5.0, "color": "#D55E00", "label": "5.0% 警戒线" }
+  ]
+}

@@ -1,0 +1,20 @@
+# 运行环境与离线验证依赖清单（versions.txt）
+
+reference_app_runtime:
+  third_party_dependencies: 0
+  implementation: "Vanilla HTML5 / CSS3 / ES2020 JavaScript (classic script tags; direct file:// and static HTTP compatible; zero CDN, zero external fonts/images)"
+  minimum_browsers:
+    chromium: ">= 105"
+    firefox: ">= 105"
+    safari: ">= 16"
+
+automated_verifier_environment:
+  node_tested: "v26.13.1 (compatible with any Node.js >= 18 LTS; uses built-in node:fs, node:path, node:crypto, node:module, node:url, node:os only; 0 external npm packages)"
+  python_tested: "Python 3.13.15"
+  playwright_python: "playwright==1.62.0 (used by checks/browser_e2e.py for E02 headless offline Chromium verification)"
+  browser_engine: "Headless Chromium (auto-uses local Chrome/Chromium binary; all non-local network routes aborted via context.route)"
+  offline_isolation_note: "Reference app makes 0 network requests; browser_e2e.py blocks all non-(file|127.0.0.1|localhost|blob|data) URLs and asserts external_requests == []. For strict container verification, run checks inside any non-privileged no-network container with Node >= 18 and Python Playwright."
+
+architecture_notes:
+  x86_64: "Platform-independent HTML/CSS/JS + pure Node/Python check scripts (0 architecture-specific app packages)"
+  arm64: "Platform-independent HTML/CSS/JS + pure Node/Python check scripts (0 architecture-specific app packages)"

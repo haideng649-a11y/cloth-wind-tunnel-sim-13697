@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Synthetic wind-tunnel airflow profiles for deterministic classroom experiments.",
+  "default_profile": "tunnel_nominal",
+  "profiles": [
+    {
+      "id": "calm",
+      "name": "无风静止 (Calm)",
+      "wind_speed": 0.0,
+      "wind_angle_deg": 0.0,
+      "gust_enabled": false,
+      "gust_amplitude": 0.0,
+      "gust_frequency_hz": 0.0,
+      "gravity": 9.81,
+      "description": "零风速自由垂坠阻尼基线，用于校验无风静止坐标误差与 600 步总能量单调衰减。"
+    },
+    {
+      "id": "gentle_breeze",
+      "name": "轻风微拂 (Gentle Breeze)",
+      "wind_speed": 5.5,
+      "wind_angle_deg": -5.0,
+      "gust_enabled": false,
+      "gust_amplitude": 0.0,
+      "gust_frequency_hz": 0.0,
+      "gravity": 9.81,
+      "description": "低速层流风洞工况，突出丝绸起波而帆布近似稳态的起步阈值差异。"
+    },
+    {
+      "id": "tunnel_nominal",
+      "name": "标称风洞 (Nominal Tunnel)",
+      "wind_speed": 10.0,
+      "wind_angle_deg": 0.0,
+      "gust_enabled": false,
+      "gust_amplitude": 0.0,
+      "gust_frequency_hz": 0.0,
+      "gravity": 9.81,
+      "description": "标准水平 10 m/s 教学对比工况，用于校验三种面料同风速下末端位移排序（丝绸 > 棉布 > 帆布）。"
+    },
+    {
+      "id": "gusty_crosswind",
+      "name": "阵风侧吹 (Gusty Crosswind)",
+      "wind_speed": 13.5,
+      "wind_angle_deg": -18.0,
+      "gust_enabled": true,
+      "gust_amplitude": 3.2,
+      "gust_frequency_hz": 0.85,
+      "gravity": 9.81,
+      "description": "确定性周期+PRNG 阵风与上仰气流工况，展示剧烈拍打下的形变热力分布与约束稳定性。"
+    }
+  ]
+}

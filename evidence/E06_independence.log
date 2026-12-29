@@ -1,0 +1,17 @@
+{
+  "check": "E06_independence",
+  "status": "PASS",
+  "order_id": 13697,
+  "scenario": "B1 Visual Coding · 物理与工程仿真 · 布料模拟 · 专家",
+  "has_cloth_scenario": true,
+  "prior_inventory_hashes_compared": 6,
+  "hash_collisions": [],
+  "current_key_asset_hashes": {
+    "README.md": "bd9a993a4d5cf7d32cbc635550f38d4324880581776d325bc0ee44dedab8326c",
+    "inputs/materials.json": "3a183cadebfbbe60c10ecf1df2e69b343783a863444b258fa880c6ca677aa146",
+    "inputs/reference.csv": "831c029cfa6b072b5ee7777e5254513699de98e32ceddbaf28c92e4c26d1f71b",
+    "inputs/wind.json": "daec4f656091992a652ff9fd9133a91117d55fc8e5700cafbee4850af4af6eba",
+    "inputs/wireframe.svg": "5da4e39d8a409570b0039b43c6f693be9e7e9fdf64edcc1a958628f5684e74fd",
+    "reference/js/physics.js": "8d349e7fbdbcb899ec81e5317f606c52e8be9abfd03af643286107411c01ac1d"
+  }
+}

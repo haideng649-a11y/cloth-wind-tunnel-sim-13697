@@ -1,0 +1,101 @@
+{
+  "check": "E02_browser_e2e",
+  "mode": "read_only",
+  "status": "PASS",
+  "file_protocol": {
+    "url_scheme": "file://",
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": [],
+    "passed": true
+  },
+  "http_protocol": {
+    "url": "http://127.0.0.1:52435/index.html",
+    "console_and_page_errors": [],
+    "passed": true
+  },
+  "functional_gates": {
+    "V01_layout_and_F01_topology": {
+      "viewportRight": 1008,
+      "controlsLeft": 1024,
+      "overlapPx": 0,
+      "tl": [
+        150,
+        76
+      ],
+      "br": [
+        510,
+        292
+      ],
+      "particles": 273,
+      "structural": 512,
+      "shear": 480,
+      "bending": 478
+    },
+    "V02_center_pin": {
+      "pinnedCount": 7,
+      "centerPinned": true
+    },
+    "F06_heatmap_legend_restore": {
+      "visShaded1": false,
+      "visHeatmap": true,
+      "visShaded2": false,
+      "diffShadedHeatmap": 25915,
+      "diffRestore": 0
+    },
+    "F03_corner": {
+      "moved_px": 57.41,
+      "pinned": true,
+      "pin_drift_px": 0,
+      "unpinned": true
+    },
+    "F03_interior": {
+      "moved_px": 48.92,
+      "pinned": true,
+      "pin_drift_px": 0,
+      "unpinned": true
+    },
+    "F05_near_floor_sphere": {
+      "sphereY": 132,
+      "sphereRadius": 52,
+      "maxParticleY": 498,
+      "pin0ClearancePx": 4
+    },
+    "F07_csv_download": {
+      "header": "step,time_s,material,wind_speed,wind_angle_deg,gravity,kinetic_energy,potential_energy,elastic_energy,total_energy,max_strain_pct,tip_x,tip_y,tip_disp_px",
+      "data_rows": 45,
+      "expected_steps": 45,
+      "schema_and_live_match": true
+    },
+    "F09_shortcuts": {
+      "before": {
+        "speed": 10,
+        "angle": 0,
+        "step": 45
+      },
+      "after": {
+        "speed": 11,
+        "angle": 5,
+        "step": 46
+      }
+    },
+    "gravity_slider_exact_9_81": 9.81,
+    "passed": true
+  },
+  "accessibility": {
+    "reducedMotionDetected": true,
+    "touchTargetCount": 20,
+    "tooSmall": [],
+    "aspectErrPct": 0.0042,
+    "overflowX": false,
+    "passed": true
+  },
+  "screenshots": {
+    "V01.png": "6eb45fc7b84428b19659e6c380de0c25c8d64b758f6cf0f6b3dbd11a4b757d00",
+    "V02.png": "f439c89357ab1efa381508a27aa631cc821e71425e0742910f03069a2d8a57d8",
+    "V03.png": "d8eb1cbed167593dc153c6e1ce0bd3b6156c73110beac78c8645206aba8053ba",
+    "V04.png": "6ce223119ba4fc5a44faa49cae4700f68c3ef1ffeb07871fb74c789014e1618e",
+    "V05.png": "5a87be8da99c0b2a7c5a43f918248ff8799b5f34e8502bb3fca80d35013d82c6"
+  },
+  "errors": []
+}

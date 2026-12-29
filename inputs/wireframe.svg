@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="Cloth Wind-Tunnel Simulation Lab Wireframe">
+  <rect width="1200" height="760" fill="#F4F6F9"/>
+  <!-- Header -->
+  <rect x="20" y="16" width="1160" height="58" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="44" y="51" font-family="sans-serif" font-size="20" font-weight="700" fill="#0F172A">可交互布料风洞实验台 · Cloth Wind-Tunnel Simulation Lab (Wireframe)</text>
+  <rect x="920" y="29" width="110" height="32" rx="6" fill="#0072B2"/>
+  <text x="975" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#FFFFFF">播放 / 暂停</text>
+  <rect x="1044" y="29" width="116" height="32" rx="6" fill="#E2E8F0"/>
+  <text x="1102" y="50" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#0F172A">导出 CSV</text>
+
+  <!-- Left Main Wind Tunnel Viewport -->
+  <rect x="20" y="90" width="800" height="440" rx="10" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <text x="42" y="120" font-family="sans-serif" font-size="14" fill="#94A3B8">风洞仿真主视口 (880×540 逻辑坐标 · 拖拽布角 / Shift+点击钉点 / 拖动碰撞球)</text>
+  <!-- Wind arrows -->
+  <g stroke="#38BDF8" stroke-width="2" opacity="0.6">
+    <line x1="55" y1="200" x2="135" y2="200"/>
+    <polyline points="125,194 135,200 125,206" fill="none"/>
+    <line x1="55" y1="280" x2="135" y2="280"/>
+    <polyline points="125,274 135,280 125,286" fill="none"/>
+    <line x1="55" y1="360" x2="135" y2="360"/>
+    <polyline points="125,354 135,360 125,366" fill="none"/>
+  </g>
+  <!-- Stylized Cloth Mesh -->
+  <path d="M 190 155 Q 320 155 450 155 C 485 235 510 300 545 365 Q 370 385 215 355 C 205 285 195 220 190 155 Z" fill="#56B4E9" fill-opacity="0.35" stroke="#56B4E9" stroke-width="2.5"/>
+  <!-- Pins -->
+  <circle cx="190" cy="155" r="6" fill="#D55E00" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="276" cy="155" r="6" fill="#D55E00" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="363" cy="155" r="6" fill="#D55E00" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="450" cy="155" r="6" fill="#D55E00" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Collision Sphere -->
+  <circle cx="520" cy="295" r="46" fill="#64748B" fill-opacity="0.55" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="520" y="300" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#FFFFFF">碰撞球</text>
+  <!-- Floor -->
+  <line x1="40" y1="490" x2="800" y2="490" stroke="#94A3B8" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="690" y="482" font-family="sans-serif" font-size="12" fill="#94A3B8">风洞底面 y=500</text>
+
+  <!-- Bottom Left Real-time Telemetry Chart -->
+  <rect x="20" y="546" width="800" height="196" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="42" y="574" font-family="sans-serif" font-size="14" font-weight="700" fill="#0F172A">实时能量衰减与形变拉伸曲线（总能量 E / 最大拉伸率 % / 末端位移 px）</text>
+  <polyline points="50,605 160,625 280,645 420,662 560,674 760,680" fill="none" stroke="#0072B2" stroke-width="3"/>
+  <polyline points="50,705 160,665 280,680 420,670 560,675 760,672" fill="none" stroke="#D55E00" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- Right Control Panel -->
+  <rect x="838" y="90" width="342" height="652" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="860" y="122" font-family="sans-serif" font-size="15" font-weight="700" fill="#0F172A">风洞参数与面料对照控制面板</text>
+  <rect x="860" y="142" width="298" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="876" y="169" font-family="sans-serif" font-size="13" fill="#334155">面料预设：丝绸 / 棉布 / 帆布</text>
+  <rect x="860" y="200" width="298" height="44" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="876" y="227" font-family="sans-serif" font-size="13" fill="#334155">挂载模式：窗帘顶挂 / 旗杆侧挂</text>
+  <rect x="860" y="258" width="298" height="152" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="876" y="286" font-family="sans-serif" font-size="13" fill="#334155">滑杆区：风速 / 风向角 / 重力 / 迭代次数</text>
+  <rect x="860" y="424" width="298" height="118" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="876" y="452" font-family="sans-serif" font-size="13" fill="#334155">交互开关：钉点模式 / 碰撞球 / 热力着色 / 低动效</text>
+  <rect x="860" y="556" width="298" height="164" rx="8" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="876" y="584" font-family="sans-serif" font-size="13" fill="#334155">实时指标读数卡片 + 色盲安全热力图例</text>
+</svg>

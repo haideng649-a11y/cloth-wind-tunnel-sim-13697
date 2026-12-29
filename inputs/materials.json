@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "note": "Teaching-approximation cloth physics parameters synthesized from public textile mechanics order-of-magnitude ranges. No proprietary product data.",
+  "units": {
+    "mass_per_node": "kg (normalized teaching scale)",
+    "stiffness": "dimensionless PBD/Verlet compliance factor in (0, 1]",
+    "damping": "velocity retention factor per 1/120s substep in (0, 1]",
+    "aerodynamic_drag": "dimensionless normal-drag scaling coefficient"
+  },
+  "materials": [
+    {
+      "id": "silk",
+      "name": "丝绸 (Silk)",
+      "description": "轻质高垂坠织物：单位质量最轻、弯曲刚度最低、迎风起振最灵敏，相同风速下末端偏移最大。",
+      "mass_per_node": 0.45,
+      "structural_stiffness": 0.96,
+      "shear_stiffness": 0.42,
+      "bending_stiffness": 0.12,
+      "damping": 0.991,
+      "aerodynamic_drag": 1.35,
+      "areal_density_gsm_approx": 65,
+      "base_color": "#56B4E9",
+      "accent_color": "#0072B2"
+    },
+    {
+      "id": "cotton",
+      "name": "棉布 (Cotton)",
+      "description": "均衡日常机织物：中等质量与中等剪切/弯曲刚度，呈自然垂坠波纹，风振幅度居中。",
+      "mass_per_node": 0.95,
+      "structural_stiffness": 0.98,
+      "shear_stiffness": 0.68,
+      "bending_stiffness": 0.40,
+      "damping": 0.986,
+      "aerodynamic_drag": 1.05,
+      "areal_density_gsm_approx": 180,
+      "base_color": "#E69F00",
+      "accent_color": "#A66A00"
+    },
+    {
+      "id": "canvas",
+      "name": "帆布 (Canvas)",
+      "description": "高密厚重工业帆布：质量最大、结构与弯曲刚度最高、内阻尼最强，抗风形变明显小于丝绸与棉布。",
+      "mass_per_node": 1.90,
+      "structural_stiffness": 0.995,
+      "shear_stiffness": 0.88,
+      "bending_stiffness": 0.78,
+      "damping": 0.980,
+      "aerodynamic_drag": 0.80,
+      "areal_density_gsm_approx": 420,
+      "base_color": "#009E73",
+      "accent_color": "#00664B"
+    }
+  ]
+}

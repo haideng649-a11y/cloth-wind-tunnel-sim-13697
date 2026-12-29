@@ -1,0 +1,17 @@
+{
+  "check": "compliance_scan",
+  "status": "PASS",
+  "scanned_files": 45,
+  "counts": {
+    "pii": 0,
+    "secret": 0,
+    "host_path": 0,
+    "reference_external_url": 0
+  },
+  "findings": {
+    "pii": [],
+    "secret": [],
+    "host_path": [],
+    "reference_external_url": []
+  }
+}
